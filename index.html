@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFE-RETROFIT™ - R³ + Scenari</title>
+    <style>
+        body { 
+            background: #0a0c0f; 
+            color: #d4dde8; 
+            font-family: monospace; 
+            padding: 20px;
+            padding-bottom: 60px;
+        }
+        .card {
+            background: #111418;
+            border: 1px solid #1e252f;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .title { color: #7a8fa8; font-size: 12px; margin-bottom: 10px; }
+        .value { font-size: 24px; font-weight: bold; color: #4a9eff; }
+        .row { display: flex; justify-content: space-between; margin: 8px 0; }
+        .green { color: #39e07a; }
+        .yellow { color: #e0c039; }
+        .orange { color: #e07839; }
+        .red { color: #e03955; }
+        .big-value { font-size: 48px; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="card">
+            <div class="title">SAFE-RETROFIT™ R³</div>
+            <div id="status" class="green">● Inizializzazione...</div>
+        </div>
+
+        <!-- RISCHIO IN EVIDENZA -->
+        <div class="card" style="text-align: center;">
+            <div class="title">RISCHIO R³</div>
+            <div id="rischio-valore" class="big-value">0%</div>
+            <div id="rischio-livello" style="font-size: 18px;">BASSO</div>
+        </div>
+
+        <!-- QUI VERRÀ INSERITO IL MENU SCENARI DAL MATTONCINO -->
+
+        <div class="card">
+            <div class="title">POSIZIONE GPS</div>
+            <div class="row"><span>Latitudine:</span><span id="lat">---</span></div>
+            <div class="row"><span>Longitudine:</span><span id="lon">---</span></div>
+            <div class="row"><span>Precisione:</span><span id="acc">---</span></div>
+            <div class="row"><span>Velocità:</span><span id="vel">0 km/h</span></div>
+        </div>
+
+        <div class="card">
+            <div class="title">BIOMETRIA</div>
+            <div class="row"><span>Battito:</span><span id="battito">-- bpm</span></div>
+            <div class="row"><span>Stress:</span><span id="stress">--%</span></div>
+            <div class="row"><span>Affaticamento:</span><span id="affaticamento">--%</span></div>
+        </div>
+
+        <div class="card">
+            <div class="title">METEO</div>
+            <div class="row"><span>Temperatura:</span><span id="temperatura">--°C</span></div>
+            <div class="row"><span>Umidità:</span><span id="umidita">--%</span></div>
+            <div class="row"><span>Condizioni:</span><span id="condizioni">---</span></div>
+        </div>
+    </div>
+
+    <!-- MATTONCINI -->
+    <script src="modules/01-gps.js"></script>
+    <script src="modules/02-biometria.js"></script>
+    <script src="modules/03-meteo.js"></script>
+    <script src="modules/04-scenari.js"></script>
+    <script src="modules/05-rischio.js"></script>
+
+    <script>
+        window.onload = function() {
+            console.log('🚀 App SAFE-RETROFIT™ avviata');
+            
+            if (window.R3GPS) window.R3GPS.init();
+            if (window.R3Biometria) window.R3Biometria.init();
+            if (window.R3Meteo) window.R3Meteo.init();
+            if (window.R3Scenari) window.R3Scenari.init();
+            if (window.R3Rischio) window.R3Rischio.init();
+            
+            document.getElementById('status').innerText = '● Sistema attivo';
+            
+            // Aggiorna UI con dati GPS per la velocità
+            setInterval(function() {
+                if (window.R3GPS && window.R3GPS.vel) {
+                    document.getElementById('vel').innerText = window.R3GPS.vel + ' km/h';
+                }
+            }, 500);
+        };
+    </script>
+</body>
+</html>
